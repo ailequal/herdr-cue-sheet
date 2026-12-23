@@ -1,6 +1,6 @@
 # herdr-cue-sheet
 
-A to-do list for prompts, as a mod for the [Herdr](https://herdr.dev) app. Each Git repository gets its own list, in a pane beside your terminals.
+A to-do list for prompts, as a mod for the [Herdr](https://herdr.dev) app. Each Git repository gets its own list, in a pane beside your terminals. You use it with the mouse or with vim-style keys, whichever you prefer.
 
 While an agent works, you write down what to ask next. When the agent is ready, you paste the next prompt into its terminal and tick it off.
 
@@ -12,6 +12,7 @@ While an agent works, you write down what to ask next. When the agent is ready, 
 - **Order them.** Drag to reorder, and pin the important ones to the top.
 - **Paste** a prompt into the terminal with one key, or copy it. You press Enter yourself.
 - **Tick them off.** Done prompts fold away and are removed after 8 hours.
+- **Mouse or keyboard.** Every action has a button. The keyboard does the same with vim-style keys: `j` `k` to move, `i` to edit, `dd` to delete, `/` to search, `u` to undo.
 
 The mod never sends a prompt or presses Enter for you.
 

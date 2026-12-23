@@ -1,8 +1,8 @@
-# Cue sheet
+# Cue Sheet
 
-A pane beside your terminals that holds the prompts you want to run later, one list per Git repository. You write prompts down while an agent works, order them, and paste the next one into the terminal with one key. The pane never sends a prompt or presses Enter for you.
+A pane beside your terminals that holds the prompts you want to run later, one list per Git repository. You write prompts down while an agent works, order them, and paste the next one into the terminal with one key. Everything works with the mouse or with vim-style keys. The pane never sends a prompt or presses Enter for you.
 
-![Cue sheet](preview.png)
+![Cue Sheet](preview.png)
 
 ## What you see
 

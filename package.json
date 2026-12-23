@@ -2,7 +2,7 @@
   "name": "herdr-cue-sheet",
   "version": "1.0.0",
   "private": true,
-  "description": "A to-do list for prompts, as a mod for the Herdr app. One list per Git repository.",
+  "description": "A to-do list for prompts, as a mod for the Herdr app. One list per Git repository, used with the mouse or vim-style keys.",
   "license": "MIT",
   "repository": {
     "type": "git",
