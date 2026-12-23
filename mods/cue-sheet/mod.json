@@ -1,0 +1,14 @@
+{
+  "place": "none",
+  "title": "Cue sheet",
+  "focusable": true,
+  "overlay": { "kind": "window", "frame": "none", "width": 2, "height": 2 },
+  "palette": [
+    {
+      "title": "Cue sheet: open, focus or close",
+      "command": "mod.open",
+      "args": { "name": "cue-sheet" },
+      "words": "prompts queue notes"
+    }
+  ]
+}

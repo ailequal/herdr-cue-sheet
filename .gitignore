@@ -1,0 +1,15 @@
+# macos #
+#########
+
+.DS_Store
+
+# node #
+########
+
+node_modules/
+
+# herdr types #
+###############
+
+# Copied from the Herdr app by `just typecheck`.
+types/

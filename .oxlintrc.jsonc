@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "oxc", "unicorn", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error",
+  },
+  // The mod runs in Herdr's JavaScript runtime: modern built-ins only, no
+  // browser or Node globals.
+  "env": {
+    "builtin": true,
+  },
+  "rules": {
+    "eqeqeq": "error",
+    "no-unused-vars": "error",
+    "import/no-cycle": "error",
+    // Herdr gives every callback its own `cx`, and an old one must not be
+    // used later, so a callback's `cx` hides the outer one on purpose. `el`
+    // is the element in the `.when(cond, (el) => ...)` builder chains.
+    "no-shadow": ["error", { "allow": ["cx", "el"] }],
+    // The mod's loops wait on purpose: they poll Herdr's state or retry a
+    // write, one step after the other.
+    "no-await-in-loop": "off",
+  },
+  "ignorePatterns": ["types/**"],
+  "overrides": [
+    {
+      "files": ["tests/**/*.js"],
+      "env": { "node": true },
+    },
+  ],
+}

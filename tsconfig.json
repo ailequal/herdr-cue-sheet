@@ -1,0 +1,25 @@
+{
+  // Type-checks the mod against the types of the Herdr app you have
+  // installed. `just typecheck` puts them into types/ first: Herdr writes
+  // them for a scratch copy of the mod, for its own version.
+  //
+  // The options follow the jsconfig.json Herdr writes for mods, with two
+  // changes: parameters without a JSDoc type are allowed, and the type files
+  // themselves are not checked.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    // A view sets its state in init(), not in a constructor, so every field
+    // would read as possibly undefined. Herdr turns this off for mods too.
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["mods/**/*.js", "types/*.d.ts"]
+}

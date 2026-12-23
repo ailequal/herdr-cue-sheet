@@ -1,0 +1,27 @@
+{
+  "name": "herdr-cue-sheet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A to-do list for prompts, as a mod for the Herdr app. One list per Git repository.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ailequal/herdr-cue-sheet.git"
+  },
+  "type": "module",
+  "devDependencies": {
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "typescript": "7.1.2"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": "^26"
+  }
+}
