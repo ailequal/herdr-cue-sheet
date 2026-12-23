@@ -4,6 +4,8 @@ A to-do list for prompts, as a mod for the [Herdr](https://herdr.dev) app. Each 
 
 While an agent works, you write down what to ask next. When the agent is ready, you paste the next prompt into its terminal and tick it off.
 
+> **AI usage disclosure**: This codebase was written with LLM-based tools. It is reviewed and tested, but bugs and odd patterns are possible. Review before relying on it in production.
+
 ![A cue sheet beside a terminal, with its Pinned, Queue and Done sections](preview.png)
 
 - **Write prompts down** as they come to mind, without interrupting an agent.
