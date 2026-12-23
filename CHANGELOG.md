@@ -4,9 +4,15 @@ All notable changes to this project are listed in this file. The format follows 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
 ### Added
 
 - Marks on the words that match a search, in each prompt.
+
+### Changed
+
+- The name is written "Cue Sheet" in the pane's title, the command palette entry and the notifications.
 
 ## [1.0.0] - 2026-12-23
 
@@ -28,5 +34,6 @@ All notable changes to this project are listed in this file. The format follows 
 - Notification in place of a Cue Sheet for a terminal outside Git or on another machine.
 - Pane name with the project's name, and a shortened view of long prompts until selected.
 
-[Unreleased]: https://github.com/ailequal/herdr-cue-sheet/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ailequal/herdr-cue-sheet/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ailequal/herdr-cue-sheet/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ailequal/herdr-cue-sheet/releases/tag/v1.0.0

@@ -54,7 +54,7 @@ The sections below have the details: [Install](#install) with the `just` command
 
 ## Status
 
-Version 1.0.0. It is tested with the Herdr app 0.1.21 and herdr-core 0.1.23 on macOS.
+Version 1.1.0. It is tested with the Herdr app 0.1.21 and herdr-core 0.1.23 on macOS.
 
 On Linux, the tests and the install commands pass. The pane in the real app is untested there so far.
 
