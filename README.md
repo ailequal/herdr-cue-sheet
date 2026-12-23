@@ -229,7 +229,7 @@ The terminal has to be inside the same project as the cue sheet. Otherwise the p
 
 ### Search
 
-`/` in the list, or a click on **/ search** on the bottom line, opens the search line at the bottom of the pane, as in vim. The list follows what you type and shows only the prompts that match, with the count beside the line, such as "3 of 14".
+`/` in the list, or a click on **/ search** on the bottom line, opens the search line at the bottom of the pane, as in vim. The list follows what you type and shows only the prompts that match, with the words that match marked in each prompt. The count is beside the line, such as "3 of 14".
 
 - **What matches.** A prompt matches when its text holds every word you typed, in any order. Upper and lower case are the same, and so are Latin letters with and without an accent.
 - **Sections.** All three are searched, and each title shows how many of its prompts match. Every section unfolds while a search is on, so done prompts that match show under **Done**.

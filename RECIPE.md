@@ -52,7 +52,7 @@ The cue sheet shows no agent status. It works with prompts and terminals only.
 
 **Sections.** Only Done starts folded. A section unfolds by itself when a prompt lands in it. A section with an open edit does not fold. What is folded is not kept when the pane closes.
 
-**Search.** The list shows only the prompts whose text holds every word typed, in any order, without regard to case or to the accents of Latin letters. Every section unfolds and each title shows its number of matches. `Enter` gives the keyboard to the list. Prompts cannot be moved, sections cannot be folded and Done cannot be cleared while a search is on.
+**Search.** The list shows only the prompts whose text holds every word typed, in any order, without regard to case or to the accents of Latin letters. Every section unfolds and each title shows its number of matches. The words that match have a background in the accent color at a third of its strength. `Enter` gives the keyboard to the list. Prompts cannot be moved, sections cannot be folded and Done cannot be cleared while a search is on.
 
 **Paste.** The prompt goes through the clipboard into the terminal the key was pressed in, else the terminal used last in the tab, else the tab's only terminal. The keyboard moves to that terminal. A terminal in another project gets nothing, and the pane says so. A done prompt is copied, never pasted.
 
@@ -116,6 +116,7 @@ Every change writes the whole file with `writeTextFile(path, text, expected)`. A
 - **A scroll area can only bring a child on screen** (`scroll_to_item`). Scrolling the key list by keys estimates the line at the edge from the scroll position.
 - **Settle the selection before drawing the rows.** A selected row can leave the screen: removed, folded away or filtered out. Repaired after the draw, one frame shows no selection and the next key acts on the wrong prompt.
 - **`herdr-app check` runs `init()` for real.** Guard with `checking()` and draw sample prompts there. It ends before asynchronous tasks finish, so it cannot test file reads.
+- **Plain text cannot color a part of itself.** To mark the words that match a search, the text is drawn word by word in rows that wrap, with spaces as non-breaking spaces and long words cut into pieces of 24 characters. `TextView.markdown` has `highlight_range`, but it would draw a prompt's text as Markdown.
 - **There is no `setTimeout`.** Use `cx.timer.after` and `cx.timer.every`, and never keep a `cx` across callbacks.
 - **Limits:** 20 undo steps per pane, lost when it closes. 8 rows in a text box. 1 MB per project. One cue sheet per project in a tab.
 - **It assumes** macOS or Linux, with `env` and `git` where Herdr can run them, and a terminal on this computer. It has no button in the tab bar, on purpose: that would need a personal copy of the layout.

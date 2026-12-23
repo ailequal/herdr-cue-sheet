@@ -4,6 +4,10 @@ All notable changes to this project are listed in this file. The format follows 
 
 ## [Unreleased]
 
+### Added
+
+- Marks on the words that match a search, in each prompt.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

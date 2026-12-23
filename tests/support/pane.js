@@ -73,6 +73,11 @@ export async function openPane(cwd, { cue = "cue-1", before = null } = {}) {
       return path ? texts(path.at(-1)).join(" ") : null;
     },
     has: (id) => pathTo(pane.draw(), (el) => el.$id === id) !== null,
+    /** The text of a prompt's card as drawn, piece by piece. */
+    pieces(text) {
+      const path = pathTo(pane.draw(), (el) => el.$id === `prompt-${pane.id(text)}`);
+      return path ? texts(path.at(-1)) : null;
+    },
     /** Which part has the keyboard. */
     mode: () =>
       world.focus === view.handle

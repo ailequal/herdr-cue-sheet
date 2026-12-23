@@ -6,6 +6,7 @@ import { div, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { ICONS } from "../config.js";
 import { preview } from "../lib/preview.js";
+import { markedLines, matchRanges } from "../lib/search.js";
 import { dragOver, startDrag } from "../pane/drag.js";
 import { isMac, isSubmitKey } from "../pane/env.js";
 import { cancelEdit, markDone, remove, saveEdit, startEdit, togglePin } from "../pane/prompts.js";
@@ -36,13 +37,36 @@ export function renderCard(view, t, prompt, section) {
           cx.notify();
         })
         .when(view.drag === id, (el) => el.opacity(0.5))
-        .child(
-          div()
-            .when(prompt.done, (el) => el.text_color(t.muted))
-            .child(view.selected === id ? prompt.text : preview(prompt.text).text),
-        )
+        .child(renderText(view, t, prompt, view.selected === id ? prompt.text : preview(prompt.text).text))
         .child(renderActions(view, t, prompt, section)),
     );
+}
+
+/** A text longer than this is drawn without marks: each marked word is an element of its own. */
+const MARK_LIMIT = 4000;
+
+// The prompt's text. During a search, the words that match are marked.
+function renderText(view, t, prompt, text) {
+  const ranges = view.query !== "" && text.length <= MARK_LIMIT ? matchRanges(text, view.query) : [];
+  const box = div().when(prompt.done, (el) => el.text_color(t.muted));
+  if (ranges.length === 0) return box.child(text);
+  // Plain text cannot color a part of itself. So the text is drawn word
+  // by word, in rows that wrap, with a background behind the marked parts.
+  const mark = t.accent.length === 7 ? `${t.accent}55` : t.accent;
+  const rows = markedLines(text, ranges).map((words) => {
+    if (words.length === 0) return div().child("\u00a0");
+    return h_flex()
+      .flex_wrap()
+      .children(
+        words.map((pieces) =>
+          h_flex()
+            .flex_none()
+            .whitespace_nowrap()
+            .children(pieces.map((piece) => (piece.mark ? div().bg(mark).child(piece.text) : piece.text))),
+        ),
+      );
+  });
+  return box.child(v_flex().children(rows));
 }
 
 function renderEditing(view, t, prompt) {

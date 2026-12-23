@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { filterSections, matches, words } from "../mods/cue-sheet/lib/search.js";
+import { filterSections, markedLines, matchRanges, matches, words } from "../mods/cue-sheet/lib/search.js";
 
 const prompt = (id, text) => ({ id, text });
 const ids = (lists) => ({
@@ -76,4 +76,102 @@ test("only the accents of Latin letters are ignored", () => {
 test("a query with nothing but an accent has no words", () => {
   assert.deepEqual(words("\u0301"), []);
   assert.deepEqual(words(" \u0300 \u0301 "), []);
+});
+
+const found = (text, query) => matchRanges(text, query).map(({ start, end }) => text.slice(start, end));
+
+test("matchRanges finds every place a word of the query is, as the text is written", () => {
+  assert.deepEqual(found("Fix the tests, then fix more", "fix"), ["Fix", "fix"]);
+  assert.deepEqual(found("Run the tests and fix what fails", "fix tests"), ["tests", "fix"]);
+  assert.deepEqual(found("Update dependencies", "depend"), ["depend"]);
+  assert.deepEqual(found("nothing here", "zzz"), []);
+  assert.deepEqual(matchRanges("anything", ""), []);
+  assert.deepEqual(matchRanges("anything", "  "), []);
+});
+
+test("matchRanges ignores case and accents, and keeps an accent with its letter", () => {
+  assert.deepEqual(found("Perché il TEST è lento", "perche test"), ["Perché", "TEST"]);
+  // The same word with the accent as a character of its own.
+  const apart = "Perche\u0301 no";
+  assert.deepEqual(found(apart, "perche"), ["Perche\u0301"]);
+  assert.deepEqual(found("😀 café 😀", "cafe"), ["café"]);
+});
+
+test("matchRanges joins places that overlap or touch, in order", () => {
+  assert.deepEqual(found("testing", "test sting"), ["testing"]);
+  assert.deepEqual(found("abcabc", "abc"), ["abcabc"]);
+  assert.deepEqual(matchRanges("a test, a cart", "cart test"), [
+    { start: 2, end: 6 },
+    { start: 10, end: 14 },
+  ]);
+});
+
+test("matchRanges and matches agree on what matches", () => {
+  const texts = ["Fix the build", "Perché il test è lento?", "line one\nline two", "use a.*b here"];
+  for (const text of texts) {
+    for (const query of ["fix", "perche", "one two", ".*", "nope"]) {
+      const every = words(query).every((word) => matchRanges(text, word).length > 0);
+      assert.equal(every, matches(text, query), `${JSON.stringify(text)} / ${query}`);
+    }
+  }
+});
+
+// The lines put back together, with spaces as typed.
+const plain = (lines) =>
+  lines
+    .map((tokens) => tokens.map((pieces) => pieces.map((piece) => piece.text).join("")).join(""))
+    .join("\n")
+    .replaceAll("\u00a0", " ");
+const marked = (lines) =>
+  lines.flatMap((tokens) =>
+    tokens.flatMap((pieces) => pieces.filter((piece) => piece.mark).map((piece) => piece.text)),
+  );
+
+test("markedLines keeps every character, line and space of the text", () => {
+  const texts = [
+    "Fix the tests, then fix more",
+    "The checkout is slow.\nProfile it:\n  1. the cart total\n\nThen tell me.",
+    "  leading and trailing  ",
+    "two  spaces\tand a tab",
+    "",
+    "\n\n",
+    `a ${"x".repeat(70)} long word`,
+  ];
+  for (const text of texts) {
+    const lines = markedLines(text, matchRanges(text, "the fix x"));
+    assert.equal(plain(lines), text.replaceAll("\t", " "), JSON.stringify(text));
+    assert.equal(lines.length, text.split("\n").length);
+  }
+});
+
+test("markedLines marks the matches and nothing else", () => {
+  const text = "Run the tests and fix what fails";
+  assert.deepEqual(marked(markedLines(text, matchRanges(text, "test fix"))), ["test", "fix"]);
+  // A word is one unit that does not wrap: its spaces stay with it, unmarked.
+  const [tokens] = markedLines("fix it", matchRanges("fix it", "fix"));
+  assert.deepEqual(tokens, [
+    [
+      { text: "fix", mark: true },
+      { text: "\u00a0", mark: false },
+    ],
+    [{ text: "it", mark: false }],
+  ]);
+  assert.deepEqual(markedLines("plain", []), [[[{ text: "plain", mark: false }]]]);
+});
+
+test("markedLines cuts a long word so it can wrap, and marks across the cut", () => {
+  const text = `see https://example.com/docs/${"a".repeat(20)}/testing-guide now`;
+  const lines = markedLines(text, matchRanges(text, "testing"));
+  const pieces = lines[0];
+  assert.ok(
+    pieces.every(
+      (token) =>
+        token
+          .map((piece) => piece.text)
+          .join("")
+          .replaceAll("\u00a0", "").length <= 24,
+    ),
+  );
+  assert.equal(marked(lines).join(""), "testing");
+  assert.equal(plain(lines), text);
 });

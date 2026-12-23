@@ -1022,3 +1022,27 @@ test("the delete keys on the Pinned and Queue titles say that only Done is clear
   assert.equal(pane.saved().length, 2);
   assert.equal(pane.view.undo.length, 0);
 });
+
+test("a search marks the words that match, and draws the rest of the text as it is", async () => {
+  const pane = await openPane(repository());
+  const text = "Fix the tests.\n  Then fix the  build";
+  await pane.add(text, "other");
+  // Without a search a prompt is one piece of text.
+  await pane.key("escape");
+  pane.select("other");
+  assert.deepEqual(pane.pieces("other"), ["other"]);
+
+  await pane.key("/");
+  pane.type("fix BUILD");
+  const pieces = pane.pieces(text);
+  assert.equal(pieces.join("").replaceAll("\u00a0", " "), text.replaceAll("\n", ""), "every character is still there");
+  assert.deepEqual(
+    pieces.filter((piece) => /^(fix|build)$/i.test(piece)),
+    ["Fix", "fix", "build"],
+  );
+  assert.equal(pane.rows().includes(pane.id("other")), false);
+
+  // The marks go with the search.
+  await pane.key("escape");
+  assert.equal(pane.pieces(text).length, 1);
+});
