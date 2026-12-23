@@ -12,7 +12,7 @@ All notable changes to this project are listed in this file. The format follows 
 
 ### Added
 
-- Cue sheet pane that opens, takes the keyboard and closes with one key or from the command palette, one per project in a tab.
+- Cue Sheet pane that opens, takes the keyboard and closes with one key or from the command palette, one per project in a tab.
 - Prompt list stored in the repository's Git folder, shared by its worktrees, with an editor to add prompts.
 - Edit, delete and drag to reorder for prompts.
 - Pinned, Queue and Done sections that fold, each with its count, by click, `Enter`, `h` and `l`.
@@ -25,7 +25,7 @@ All notable changes to this project are listed in this file. The format follows 
 - Reload of open panes when the prompt file changes, by another pane or by hand, without lost changes.
 - Limit of 1 MB for a project's prompt file.
 - Undo of edits, deletes, Clear, done marks and dropped drafts, with `u` or the Undo button in the message.
-- Notification in place of a cue sheet for a terminal outside Git or on another machine.
+- Notification in place of a Cue Sheet for a terminal outside Git or on another machine.
 - Pane name with the project's name, and a shortened view of long prompts until selected.
 
 [Unreleased]: https://github.com/ailequal/herdr-cue-sheet/compare/v1.0.0...HEAD

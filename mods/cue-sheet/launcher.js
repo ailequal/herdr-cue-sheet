@@ -1,7 +1,7 @@
 // The key and the command palette open this mod as a tiny overlay. It
-// decides at once what to do and closes itself. Then it opens the cue sheet
+// decides at once what to do and closes itself. Then it opens the Cue Sheet
 // of the focused terminal's project, goes into it when it is already open,
-// or closes the cue sheet that has the keyboard. A terminal on another
+// or closes the Cue Sheet that has the keyboard. A terminal on another
 // machine, or in a folder known to be outside Git, gets a notification and
 // no pane.
 //
@@ -42,7 +42,7 @@ export function launch() {
     if (cue) writeRegistry(without(registry, cue));
     run("pane.close", { pane: action.pane });
   } else if (action.type === "focus") {
-    // The cue sheet pastes into the terminal the key was pressed in.
+    // The Cue Sheet pastes into the terminal the key was pressed in.
     writeTerminal({ tab: at.tab, pane: at.pane });
     run("pane.focus", { pane: action.pane });
     run(`${MOD}.${ENTER}`);
@@ -60,6 +60,6 @@ export function launch() {
   } else if (action.type === "outside") {
     notify(OUTSIDE);
   } else if (action.type === "warn") {
-    notify({ title: "Cue sheet", body: "Focus a terminal first.", level: "warning" });
+    notify({ title: "Cue Sheet", body: "Focus a terminal first.", level: "warning" });
   }
 }

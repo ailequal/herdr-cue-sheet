@@ -8,36 +8,36 @@ export const ICONS = `mods/${MOD}/icons`;
 
 // Keys in Herdr's shared state, which every mod sees and Herdr saves.
 
-/** The open cue sheets: cue id to `{ pane, project }`. See lib/registry.js. */
+/** The open Cue Sheets: cue id to `{ pane, project }`. See lib/registry.js. */
 export const REGISTRY = `${MOD}.panes`;
 
 /** The project found for each folder: folder to `{ project, at }`, with project null outside Git. */
 export const PROJECTS = `${MOD}.projects`;
 
-/** The terminal the key was pressed in last: `{ tab, pane }`. The cue sheet it opens or goes into pastes there. */
+/** The terminal the key was pressed in last: `{ tab, pane }`. The Cue Sheet it opens or goes into pastes there. */
 export const TERMINAL = `${MOD}.terminal`;
 
 /** The last write to a project's file: `{ project, stamp }`. Other panes of that project reload when they see a stamp that is not theirs. */
 export const CHANGED = `${MOD}.changed`;
 
 /**
- * The command the launcher sends after moving Herdr's focus to an open cue
- * sheet. Herdr marks the pane as focused but does not hand its view the
+ * The command the launcher sends after moving Herdr's focus to an open Cue
+ * Sheet. Herdr marks the pane as focused but does not hand its view the
  * keyboard: the pane takes it itself when it gets this command.
  */
 export const ENTER = "enter";
 
-/** The notification for a terminal outside a Git repository, which gets no cue sheet. */
+/** The notification for a terminal outside a Git repository, which gets no Cue Sheet. */
 export const OUTSIDE = {
-  title: "Cue sheet",
+  title: "Cue Sheet",
   body: "This terminal is not in a Git repository, so it has no prompt list.",
   level: /** @type {"info"} */ ("info"),
 };
 
-/** The notification for a terminal on another machine, which gets no cue sheet. */
+/** The notification for a terminal on another machine, which gets no Cue Sheet. */
 export const REMOTE = {
-  title: "Cue sheet",
-  body: "Cue sheets work only with terminals on this computer.",
+  title: "Cue Sheet",
+  body: "Cue Sheets work only with terminals on this computer.",
   level: /** @type {"info"} */ ("info"),
 };
 

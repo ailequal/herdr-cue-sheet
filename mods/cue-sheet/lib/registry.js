@@ -1,4 +1,4 @@
-// Pure helpers for the open cue sheet panes. No Herdr imports, so
+// Pure helpers for the open Cue Sheet panes. No Herdr imports, so
 // `node --test` can load this file.
 //
 // The registry maps a cue id (given to a pane in its props) to
@@ -72,7 +72,7 @@ export function cueOfPane(registry, pane) {
 /**
  * The registry with `cue` registered as `entry`. Returns the same registry
  * when it already says so. Any other cue on that pane is dropped: a pane
- * holds one cue sheet.
+ * holds one Cue Sheet.
  *
  * @param {Registry} registry
  * @param {string} cue
@@ -158,7 +158,7 @@ export function plan({ focused, panes, registry, projects, mod, now, remote = fa
   if (!focused) return { type: "none" };
   const sheets = panes.filter((pane) => pane.mod === mod);
 
-  // The key pressed inside a cue sheet closes that cue sheet.
+  // The key pressed inside a Cue Sheet closes that Cue Sheet.
   if (sheets.some((pane) => pane.pane === focused.pane)) return { type: "close", pane: focused.pane };
   // Git and the prompt file are on this computer: a terminal on another
   // machine has a folder of that machine.
@@ -170,7 +170,7 @@ export function plan({ focused, panes, registry, projects, mod, now, remote = fa
   const known = knownProject(projects, cwd);
   if (known && known.project === null && now - known.at < OUTSIDE_MS) return { type: "outside" };
 
-  // One cue sheet per project in a tab: the key goes into the one already
+  // One Cue Sheet per project in a tab: the key goes into the one already
   // open. A folder seen for the first time has no known project yet: its new
   // pane finds the project and makes way for the open one itself.
   const inTab = sheets.filter((pane) => pane.tab === focused.tab).map((pane) => pane.pane);

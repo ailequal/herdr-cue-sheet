@@ -45,7 +45,7 @@ function keyEvent(key) {
 }
 
 /**
- * Opens a cue sheet from a terminal in `cwd`, as the key does, and waits
+ * Opens a Cue Sheet from a terminal in `cwd`, as the key does, and waits
  * until it is set up. `before(world)` can prepare the app first.
  */
 export async function openPane(cwd, { cue = "cue-1", before = null } = {}) {

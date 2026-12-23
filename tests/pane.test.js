@@ -876,19 +876,19 @@ test("another pane of the project is told about a save, and reloads on its next 
   assert.ok(pane.rows().includes("elsewhere"));
 });
 
-test("the key opens a cue sheet, goes into the open one, and closes the one it is in", async () => {
+test("the key opens a Cue Sheet, goes into the open one, and closes the one it is in", async () => {
   const cwd = repository();
   const pane = await openPane(cwd);
   const { world } = pane;
   const last = () => world.runs.at(-1);
 
-  // In the cue sheet: it closes.
+  // In the Cue Sheet: it closes.
   world.focused = { tab: "tab", pane: "cue-pane", terminal: null, cwd: null, space: "space" };
   pressKey();
   assert.deepEqual(last(), ["pane.close", { pane: "cue-pane" }]);
   assert.deepEqual(world.shared["cue-sheet.panes"], {});
 
-  // In a terminal of a project with no cue sheet in the tab: one opens beside it.
+  // In a terminal of a project with no Cue Sheet in the tab: one opens beside it.
   world.panes = world.panes.filter((item) => item.pane !== "cue-pane");
   world.focused = { tab: "tab", pane: "term-pane", terminal: "term", cwd, space: "space" };
   pressKey();
@@ -897,7 +897,7 @@ test("the key opens a cue sheet, goes into the open one, and closes the one it i
   assert.equal(last()[1].props.cwd, cwd);
   assert.equal(last()[1].props.terminal, "term-pane");
 
-  // With the project's cue sheet open in the tab: the key goes into it.
+  // With the project's Cue Sheet open in the tab: the key goes into it.
   world.panes.push({ pane: "cue-pane", tab: "tab", mod: "cue-sheet" });
   world.shared["cue-sheet.panes"] = { "cue-1": { pane: "cue-pane", project: `${cwd}/.git` } };
   pressKey();

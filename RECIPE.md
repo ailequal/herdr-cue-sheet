@@ -6,7 +6,7 @@ A pane beside your terminals that holds the prompts you want to run later, one l
 
 ## What you see
 
-The cue sheet is a pane on the right of a terminal. It opens at about a third of the tab's width. Every color comes from the active theme, so it follows the person's theme. From top to bottom:
+The Cue Sheet is a pane on the right of a terminal. It opens at about a third of the tab's width. Every color comes from the active theme, so it follows the person's theme. From top to bottom:
 
 1. **Header.** The project's name in semibold 13px text. Under it the project's folder in 11.5px dim text, cut with "…" when it does not fit.
 2. **New-prompt box.** A text area with 8px padding, 8px round corners and a 1px border, which takes the accent color while it has the keyboard. It grows from 1 to 8 rows, then scrolls. Under it, on one line: the hint "Cmd+Enter to add, Esc to clear" in 11px dim text ("Ctrl+Enter" outside macOS), and an **Add** button, 26px high, in the solid color once the box holds text.
@@ -23,13 +23,13 @@ The cue sheet is a pane on the right of a terminal. It opens at about a third of
 
 ## How it behaves
 
-The cue sheet shows no agent status. It works with prompts and terminals only.
+The Cue Sheet shows no agent status. It works with prompts and terminals only.
 
 **The one key.** The person binds one key to open the mod. What it does depends on where the keyboard is:
 
-- In a terminal whose project has no cue sheet in the tab: a cue sheet opens on the right and takes the keyboard.
-- In a terminal whose project's cue sheet is open: the keyboard goes into that cue sheet.
-- In a cue sheet: the cue sheet closes.
+- In a terminal whose project has no Cue Sheet in the tab: a Cue Sheet opens on the right and takes the keyboard.
+- In a terminal whose project's Cue Sheet is open: the keyboard goes into that Cue Sheet.
+- In a Cue Sheet: the Cue Sheet closes.
 - In a terminal outside a Git repository, or on another machine: a notification, and no pane.
 - In another kind of pane: the notification "Focus a terminal first."
 
@@ -56,9 +56,9 @@ The cue sheet shows no agent status. It works with prompts and terminals only.
 
 **Paste.** The prompt goes through the clipboard into the terminal the key was pressed in, else the terminal used last in the tab, else the tab's only terminal. The keyboard moves to that terminal. A terminal in another project gets nothing, and the pane says so. A done prompt is copied, never pasted.
 
-**Done prompts.** A done prompt loses its pin and moves to Done. It cannot be pasted, edited, pinned or moved, and the keys say why. It is removed 8 hours after it was marked, while a cue sheet of the project is open.
+**Done prompts.** A done prompt loses its pin and moves to Done. It cannot be pasted, edited, pinned or moved, and the keys say why. It is removed 8 hours after it was marked, while a Cue Sheet of the project is open.
 
-**Several panes.** Each tab can have a cue sheet for the same project. A change in one shows in the others within 2 seconds. A change made to the file by hand shows within 6 seconds.
+**Several panes.** Each tab can have a Cue Sheet for the same project. A change in one shows in the others within 2 seconds. A change made to the file by hand shows within 6 seconds.
 
 ## Built from
 
@@ -71,7 +71,7 @@ The cue sheet shows no agent status. It works with prompts and terminals only.
 
 **`herdr` functions:** `focused`, `panes`, `spaces`, `props`, `settings`, `theme`, `window`, `checking`, `run`, `notify`, `closeOverlay`, `nextCommand`, `exec`, `readTextFile`, `writeTextFile`, `shared`, `setShared`.
 
-**Commands it runs:** `pane.split`, `pane.close`, `pane.focus`, `pane.go`, `pane.rename`, `pane.resize`, `terminal.paste`, and its own `cue-sheet.enter`, which the launcher sends after it moved the focus to an open cue sheet.
+**Commands it runs:** `pane.split`, `pane.close`, `pane.focus`, `pane.go`, `pane.rename`, `pane.resize`, `terminal.paste`, and its own `cue-sheet.enter`, which the launcher sends after it moved the focus to an open Cue Sheet.
 
 **Program it runs:** Git, through `env LC_ALL=C git rev-parse --path-format=absolute --git-common-dir` and `git rev-parse --show-toplevel`, in the terminal's folder, with a timeout of 5000ms. The first answer is the project's id. Git 2.31 or later is needed.
 
@@ -88,7 +88,7 @@ Every change writes the whole file with `writeTextFile(path, text, expected)`. A
 
 **Shared state:**
 
-- `cue-sheet.panes`: cue id to `{ pane, project }`, the open cue sheets.
+- `cue-sheet.panes`: cue id to `{ pane, project }`, the open Cue Sheets.
 - `cue-sheet.projects`: folder to `{ project, at }`, what Git said and when. It keeps the last 200 folders.
 - `cue-sheet.changed`: `{ project, stamp }`, the last save. Other panes of the project reload on a stamp that is not theirs.
 - `cue-sheet.terminal`: `{ tab, pane }`, the terminal the key was pressed in last.
@@ -104,7 +104,7 @@ Every change writes the whole file with `writeTextFile(path, text, expected)`. A
 ## Watch out
 
 - **The launcher must not wait.** An overlay that stays open takes clicks, and the next key press closes it instead of acting. Close the overlay first, then act. Closing the focused pane while the overlay is open leaves the overlay on screen.
-- **A pane cannot ask which pane it is.** A new pane finds itself as the cue sheet that was not among `panes()` when it started, then registers itself in `cue-sheet.panes`. After a restart the pane is already registered.
+- **A pane cannot ask which pane it is.** A new pane finds itself as the Cue Sheet that was not among `panes()` when it started, then registers itself in `cue-sheet.panes`. After a restart the pane is already registered.
 - **Herdr's focus is not the keyboard.** `pane.focus` marks the pane as focused but does not hand its view the keyboard. The pane takes it itself when it gets `"focus"` or `"enter"` from `nextCommand()`. The two can arrive in either order, so the pane looks for a short while.
 - **A text area types a line break for every Enter**, also for Cmd+Enter, and only then reports the key. Take the text as it was before the key, or prompts are saved with a line break at the cursor and without the text that was selected.
 - **`set_value` leaves the cursor at the start.** Move it to the end with `set_selected_range`.
@@ -118,13 +118,13 @@ Every change writes the whole file with `writeTextFile(path, text, expected)`. A
 - **`herdr-app check` runs `init()` for real.** Guard with `checking()` and draw sample prompts there. It ends before asynchronous tasks finish, so it cannot test file reads.
 - **Plain text cannot color a part of itself.** To mark the words that match a search, the text is drawn word by word in rows that wrap, with spaces as non-breaking spaces and long words cut into pieces of 24 characters. `TextView.markdown` has `highlight_range`, but it would draw a prompt's text as Markdown.
 - **There is no `setTimeout`.** Use `cx.timer.after` and `cx.timer.every`, and never keep a `cx` across callbacks.
-- **Limits:** 20 undo steps per pane, lost when it closes. 8 rows in a text box. 1 MB per project. One cue sheet per project in a tab.
+- **Limits:** 20 undo steps per pane, lost when it closes. 8 rows in a text box. 1 MB per project. One Cue Sheet per project in a tab.
 - **It assumes** macOS or Linux, with `env` and `git` where Herdr can run them, and a terminal on this computer. It has no button in the tab bar, on purpose: that would need a personal copy of the layout.
 
 ## Done when
 
 - `herdr-app check mods/cue-sheet` passes, and `herdr-app status` lists no errors.
-- The key, pressed in a terminal inside a Git repository, opens a pane on the right at about a third of the tab, named "Cue sheet: " and the repository's name.
+- The key, pressed in a terminal inside a Git repository, opens a pane on the right at about a third of the tab, named "Cue Sheet: " and the repository's name.
 - The key pressed again in that terminal goes into the pane, and pressed inside the pane closes it.
 - The key pressed in a terminal outside Git shows a notification, and no pane stays open.
 - A prompt added with Cmd+Enter, with the cursor in the middle of the text, is saved without a line break. The file appears at `.git/herdr-cue-sheet.json`.
@@ -133,5 +133,5 @@ Every change writes the whole file with `writeTextFile(path, text, expected)`. A
 - `m` moves a prompt to Pinned. `x` moves it to Done without its pin, and `u` brings it back with the pin.
 - `dd` deletes a prompt and `u` brings it back at its place. An edit saved with Cmd+Enter is undone by `u`.
 - `/` and a word leave only the matching prompts, in their sections. `Esc` shows every prompt again.
-- Two cue sheets of one project, in two tabs, show a change made in either within 2 seconds.
+- Two Cue Sheets of one project, in two tabs, show a change made in either within 2 seconds.
 - `node --test tests/` passes.

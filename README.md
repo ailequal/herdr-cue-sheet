@@ -1,12 +1,12 @@
 # herdr-cue-sheet
 
-A to-do list for prompts, as a mod for the [Herdr](https://herdr.dev) app. Each Git repository gets its own list, in a pane beside your terminals. You use it with the mouse or with vim-style keys, whichever you prefer.
+**Cue Sheet** is a to-do list for prompts, as a mod for the [Herdr](https://herdr.dev) app. Each Git repository gets its own list, in a pane beside your terminals. You use it with the mouse or with vim-style keys, whichever you prefer.
 
 While an agent works, you write down what to ask next. When the agent is ready, you paste the next prompt into its terminal and tick it off.
 
 > **AI usage disclosure**: This codebase was written with LLM-based tools. It is reviewed and tested, but bugs and odd patterns are possible. Review before relying on it in production.
 
-![A cue sheet beside a terminal, with its Pinned, Queue and Done sections](preview.png)
+![A Cue Sheet beside a terminal, with its Pinned, Queue and Done sections](preview.png)
 
 - **Write prompts down** as they come to mind, without interrupting an agent.
 - **Order them.** Drag to reorder, and pin the important ones to the top.
@@ -26,7 +26,7 @@ The mod never sends a prompt or presses Enter for you.
    cp -R herdr-cue-sheet/mods/cue-sheet ~/.config/herdr-app/mods/
    ```
 
-2. **Open it from the command palette.** Focus a terminal inside a Git repository, open Herdr's command palette (`Cmd+Shift+P` on macOS) and run **Cue sheet: open, focus or close**. The cue sheet opens on the right of the terminal.
+2. **Open it from the command palette.** Focus a terminal inside a Git repository, open Herdr's command palette (`Cmd+Shift+P` on macOS) and run **Cue Sheet: open, focus or close**. The Cue Sheet opens on the right of the terminal.
 
 3. **Bind a key**, so that you do not need the palette. Add one line to the `global` section of `~/.config/herdr-app/keys.json`:
 
@@ -35,7 +35,7 @@ The mod never sends a prompt or presses Enter for you.
    | macOS  | `"cmd-j": "mod.open:cue-sheet"`        |
    | Linux  | `"ctrl-shift-j": "mod.open:cue-sheet"` |
 
-   The one key does three things: it opens the cue sheet, goes into the one that is open, and closes the one you are in.
+   The one key does three things: it opens the Cue Sheet, goes into the one that is open, and closes the one you are in.
 
 4. **Use it.** The keys you need first:
 
@@ -108,24 +108,24 @@ The steps are the same on macOS and Linux. Herdr's folder is `~/.config/herdr-ap
 
    Herdr applies the file when you save it. After any edit of `keys.json`, Herdr no longer adds its new default shortcuts to that file.
 
-4. Check the install: open the command palette (`Cmd+Shift+P` on macOS), type "cue" and run **Cue sheet: open, focus or close**. A pane titled "Cue sheet: " and the project's name opens beside your terminal.
+4. Check the install: open the command palette (`Cmd+Shift+P` on macOS), type "cue" and run **Cue Sheet: open, focus or close**. A pane titled "Cue Sheet: " and the project's name opens beside your terminal.
 
 ## Use
 
 ### Open and close
 
-Focus a terminal, then press your key or run **Cue sheet: open, focus or close** from the command palette. What it does depends on where you are:
+Focus a terminal, then press your key or run **Cue Sheet: open, focus or close** from the command palette. What it does depends on where you are:
 
 | Where you are                                              | What the key does                                  |
 | ---------------------------------------------------------- | -------------------------------------------------- |
-| In a terminal, and its project has no cue sheet in the tab | Opens the cue sheet on the right and goes into it. |
-| In a terminal, and its project's cue sheet is open         | Goes into the cue sheet.                           |
-| In a cue sheet                                             | Closes it.                                         |
+| In a terminal, and its project has no Cue Sheet in the tab | Opens the Cue Sheet on the right and goes into it. |
+| In a terminal, and its project's Cue Sheet is open         | Goes into the Cue Sheet.                           |
+| In a Cue Sheet                                             | Closes it.                                         |
 | In another kind of pane                                    | Shows "Focus a terminal first."                    |
 
 So the key takes you one step in, and from inside it closes the pane. `Esc` takes you one step out: from a text box to the list, from a search to the full list, and from the list to the terminal, with the pane left open.
 
-Each project has one cue sheet per tab. The pane's own close button and Herdr's close-pane key also close it. The tab keeps the pane across restarts.
+Each project has one Cue Sheet per tab. The pane's own close button and Herdr's close-pane key also close it. The tab keeps the pane across restarts.
 
 ### Add a prompt
 
@@ -226,7 +226,7 @@ While the key list is open, `j` `k`, the arrows, `gg` and `G` scroll it, and `Es
 
 Paste puts the prompt in the terminal you pressed the key in. When you reached the pane another way, it goes to the terminal you used last in the same tab, or to the tab's only terminal. The keyboard moves to that terminal with the paste, so you can press Enter there. With several terminals in the tab and none of them used yet, the pane asks you to click the one to paste into.
 
-The terminal has to be inside the same project as the cue sheet. Otherwise the pane says so and pastes nothing, so a prompt for one project cannot land in an agent of another.
+The terminal has to be inside the same project as the Cue Sheet. Otherwise the pane says so and pastes nothing, so a prompt for one project cannot land in an agent of another.
 
 ### Search
 
@@ -250,7 +250,7 @@ Not undone by `u`: a pin, a move, a new prompt and a done prompt put back in the
 
 A done prompt loses its pin and moves to the **Done** section at the bottom of the list. Unfold it to copy a prompt, put it back in the list, delete it, or remove them all with **Clear**, which `u` undoes. With the keyboard, `dd`, `Backspace` or `Delete` on the unfolded **Done** title does what **Clear** does. Only **Done** has **Clear**, so the other sections cannot be emptied by mistake: on their title lines those keys only say so. A done prompt cannot be pasted, edited, pinned or moved: put it back in the list first.
 
-Done prompts are removed 8 hours after you marked them. The removal runs while a cue sheet of the project is open, so an older one goes the next time you open the pane.
+Done prompts are removed 8 hours after you marked them. The removal runs while a Cue Sheet of the project is open, so an older one goes the next time you open the pane.
 
 ## Where prompts are stored
 
@@ -261,7 +261,7 @@ Each project keeps its prompts in one JSON file, `herdr-cue-sheet.json`, inside 
 - **One list per repository.** All worktrees of a repository share its Git folder, and so its prompts, also when the repository is a bare clone. A submodule has its own Git folder, and so its own list.
 - **Private.** A clone, a push or a fork does not copy the file.
 
-A terminal outside a Git repository has no list, and no prompts are stored for it. The key shows a notification there in place of a cue sheet. After a `git init` in such a folder, the key works within 10 seconds. When Git fails for another reason, the pane stays open and shows Git's message.
+A terminal outside a Git repository has no list, and no prompts are stored for it. The key shows a notification there in place of a Cue Sheet. After a `git init` in such a folder, the key works within 10 seconds. When Git fails for another reason, the pane stays open and shows Git's message.
 
 To find the file of the repository you are in:
 
@@ -273,7 +273,7 @@ echo "$(git rev-parse --path-format=absolute --git-common-dir)/herdr-cue-sheet.j
 
 - **Found through Git.** For the folder of your terminal, the mod runs `git rev-parse --path-format=absolute --git-common-dir`. That folder identifies the project and holds its file.
 - **Written on every change.** Each change saves the whole list at once. The file appears with the first prompt.
-- **Shared by open panes.** A cue sheet reloads when another one of the same project saves, and reads the file again every 6 seconds.
+- **Shared by open panes.** A Cue Sheet reloads when another one of the same project saves, and reads the file again every 6 seconds.
 - **No lost changes.** A save is refused when the file changed after the pane read it. The pane then reads the file again and repeats the change on the new list. After 3 tries it says the prompts could not be saved.
 - **Kept under 1 MB.** Herdr reads a text file up to 1 MiB. A change that would take the file past 1 MB is not saved, and the pane says the list is full. Removing prompts always works.
 
@@ -301,12 +301,12 @@ You can edit the file by hand, and the pane picks the change up within a few sec
 
 ## Limits
 
-- **No button in the tab bar.** The cue sheet is a pane, so it has no button beside Files and Changes. Herdr's own layouts cannot take a new block, and a button would need a personal copy of the layout, which no longer receives Herdr's layout updates. The mod avoids that copy on purpose.
+- **No button in the tab bar.** The Cue Sheet is a pane, so it has no button beside Files and Changes. Herdr's own layouts cannot take a new block, and a button would need a personal copy of the layout, which no longer receives Herdr's layout updates. The mod avoids that copy on purpose.
 - **One tab at a time.** A pane belongs to the tab where you opened it. Other tabs and spaces need their own pane.
-- **A folder change is not followed.** A cue sheet keeps the project it was opened for, also when its terminal moves to another folder. After a restart it keeps that project too, also when the folder it was opened from is gone, such as a removed worktree.
+- **A folder change is not followed.** A Cue Sheet keeps the project it was opened for, also when its terminal moves to another folder. After a restart it keeps that project too, also when the folder it was opened from is gone, such as a removed worktree.
 - **This computer only.** Prompts are stored on the computer that runs the Herdr app. A terminal in a space on another machine has no list: the key shows a notification there. Nothing syncs between computers.
-- **Git repositories only.** A terminal outside a Git repository has no list. The first press of the key in a folder can open a pane for a moment, while Git answers: outside Git, or when the project's cue sheet is already open in the tab.
-- **Prompts live in the repository.** Deleting a repository, or cloning it again, starts with an empty list. Nothing in the repository backs the prompts up. A cue sheet left open after its repository was deleted saves nothing and says so.
+- **Git repositories only.** A terminal outside a Git repository has no list. The first press of the key in a folder can open a pane for a moment, while Git answers: outside Git, or when the project's Cue Sheet is already open in the tab.
+- **Prompts live in the repository.** Deleting a repository, or cloning it again, starts with an empty list. Nothing in the repository backs the prompts up. A Cue Sheet left open after its repository was deleted saves nothing and says so.
 - **Paste uses the clipboard.** Pasting a prompt replaces what you had copied.
 - **1 MB per project.** A list cannot grow past 1 MB, which is far more than prompts need. Delete prompts or clear **Done** to make room.
 - **Fixed cleanup time.** Done prompts are removed after 8 hours, and there is no setting to change it.
@@ -314,7 +314,7 @@ You can edit the file by hand, and the pane picks the change up within a few sec
 
 ## Update and uninstall
 
-To update, pull the repository and install again. Open cue sheets reload by themselves.
+To update, pull the repository and install again. Open Cue Sheets reload by themselves.
 
 ```sh
 git pull
@@ -331,7 +331,7 @@ cp -R mods/cue-sheet ~/.config/herdr-app/mods/
 
 To uninstall:
 
-1. Close the open cue sheets.
+1. Close the open Cue Sheets.
 
 2. Remove the mod:
 
@@ -398,9 +398,9 @@ The mod is plain JavaScript for Herdr's mod runtime, with no build step. Its fol
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mod.json`    | What Herdr reads about the mod: its title and its command palette entry.                                                                                                    |
 | `main.js`     | The entry point Herdr loads. Picks the launcher or the pane.                                                                                                                |
-| `launcher.js` | What the key and the palette entry do: open, focus or close a cue sheet.                                                                                                    |
+| `launcher.js` | What the key and the palette entry do: open, focus or close a Cue Sheet.                                                                                                    |
 | `config.js`   | Names and numbers shared by the other files.                                                                                                                                |
-| `state.js`    | Typed access to the cue sheet's entries in Herdr's shared state.                                                                                                            |
+| `state.js`    | Typed access to the Cue Sheet's entries in Herdr's shared state.                                                                                                            |
 | `lib/`        | Pure logic and data, without Herdr: the project, the prompt list and its file, the key map, the search, the text of a box before its key, the registry, the prompt preview. |
 | `pane/`       | The pane's state, and what the person does: prompts, keys, search, drag, paste.                                                                                             |
 | `ui/`         | What the pane looks like.                                                                                                                                                   |

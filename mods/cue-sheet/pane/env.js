@@ -12,7 +12,7 @@ export const sleep = (cx, ms) =>
 
 export const isMac = () => appWindow()?.platform === "macos";
 
-/** Every cue sheet pane in the window. */
+/** Every Cue Sheet pane in the window. */
 export const sheetPanes = () => panes().filter((pane) => pane.mod === MOD);
 
 /** The registry without the panes that are gone. */

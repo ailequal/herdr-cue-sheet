@@ -25,7 +25,7 @@ export function renderHeader(t, project, gitError) {
     detail = project.folder;
   } else if (project === null) {
     title = "Not a Git repository";
-    detail = "Open the cue sheet from a terminal inside a Git repository.";
+    detail = "Open the Cue Sheet from a terminal inside a Git repository.";
   }
   return v_flex()
     .flex_none()

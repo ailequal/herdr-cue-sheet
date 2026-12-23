@@ -1,4 +1,4 @@
-// Cue sheet: a pane with the prompts to run later in one project.
+// Cue Sheet: a pane with the prompts to run later in one project.
 //
 // Herdr loads this file for every copy of the mod. A copy has one of two
 // roles, told apart by its props:

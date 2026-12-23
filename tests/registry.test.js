@@ -75,7 +75,7 @@ test("knownProject reads an entry and ignores entries in another shape", () => {
   assert.equal(knownProject(undefined, "/a"), null);
 });
 
-// One tab with a terminal in each of two projects, and the cue sheet of the first.
+// One tab with a terminal in each of two projects, and the Cue Sheet of the first.
 const panes = [
   { pane: "t-app", tab: "tab1" },
   { pane: "t-site", tab: "tab1" },
@@ -98,7 +98,7 @@ test("plan does nothing without a focus", () => {
   assert.deepEqual(decide(null), { type: "none" });
 });
 
-test("plan closes the cue sheet that has the focus", () => {
+test("plan closes the Cue Sheet that has the focus", () => {
   assert.deepEqual(decide(at("p1", null, null)), { type: "close", pane: "p1" });
 });
 
@@ -106,15 +106,15 @@ test("plan warns when the focus is on another kind of pane", () => {
   assert.deepEqual(decide(at("other", null, null)), { type: "warn" });
 });
 
-test("plan goes into the open cue sheet of the terminal's project", () => {
+test("plan goes into the open Cue Sheet of the terminal's project", () => {
   assert.deepEqual(decide(at("t-app", "/repos/app/src")), { type: "focus", pane: "p1" });
 });
 
-test("plan opens a cue sheet when the project has one only in another tab", () => {
+test("plan opens a Cue Sheet when the project has one only in another tab", () => {
   assert.deepEqual(decide(at("t-site", "/repos/site")), { type: "open", pane: "t-site", cwd: "/repos/site" });
 });
 
-test("plan opens a cue sheet for a folder it has not seen", () => {
+test("plan opens a Cue Sheet for a folder it has not seen", () => {
   assert.deepEqual(decide(at("t-app", "/repos/app/docs")), { type: "open", pane: "t-app", cwd: "/repos/app/docs" });
 });
 
@@ -126,7 +126,7 @@ test("plan asks Git again for a folder found outside Git a while ago", () => {
   assert.deepEqual(decide(at("t-app", "/var")), { type: "open", pane: "t-app", cwd: "/var" });
 });
 
-test("plan opens a cue sheet for a folder with a cache entry in another shape", () => {
+test("plan opens a Cue Sheet for a folder with a cache entry in another shape", () => {
   const state = { focused: at("t-app", "/repos/app"), panes, registry, projects: { "/repos/app": "/repos/app" } };
   assert.equal(plan({ ...state, mod: "cue-sheet", now: NOW }).type, "open");
 });
@@ -141,7 +141,7 @@ test("plan says a terminal block on another machine is remote, also without a pa
   assert.deepEqual(plan({ ...state, remote: true }), { type: "remote" });
 });
 
-test("plan still closes a cue sheet in a space on another machine", () => {
+test("plan still closes a Cue Sheet in a space on another machine", () => {
   const state = { focused: at("p1", null, null), panes, registry, projects, mod: "cue-sheet", now: NOW };
   assert.deepEqual(plan({ ...state, remote: true }), { type: "close", pane: "p1" });
 });

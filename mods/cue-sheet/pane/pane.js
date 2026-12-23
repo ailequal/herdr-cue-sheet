@@ -1,4 +1,4 @@
-// The cue sheet pane: its state, how it finds its project and registers
+// The Cue Sheet pane: its state, how it finds its project and registers
 // itself, how it takes the keyboard, and how it stays in sync with its
 // project's prompt file. What the person does is in the other files of
 // this folder; what it looks like is in ui/.
@@ -254,7 +254,7 @@ export class CueSheet extends View {
     cx.notify();
 
     // After a restart the pane is already registered. A new pane finds
-    // itself as the cue sheet that was not there when it started.
+    // itself as the Cue Sheet that was not there when it started.
     let own = null;
     const opened = !liveRegistry()[cue];
     for (let i = 0; i < 40 && !own; i++) {
@@ -280,7 +280,7 @@ export class CueSheet extends View {
     }
 
     // A project already shown in this tab: the key was pressed from a folder
-    // the launcher had not seen. It means "go into the open cue sheet", so
+    // the launcher had not seen. It means "go into the open Cue Sheet", so
     // this pane makes way for it.
     const registry = liveRegistry();
     const tab = panes().find((pane) => pane.pane === own)?.tab;
@@ -297,8 +297,8 @@ export class CueSheet extends View {
     }
 
     writeRegistry({ ...registry, [cue]: { pane: own, project: project.id } });
-    // The name tells cue sheets of different projects apart.
-    run("pane.rename", { pane: own, name: `Cue sheet: ${project.name}` });
+    // The name tells Cue Sheets of different projects apart.
+    run("pane.rename", { pane: own, name: `Cue Sheet: ${project.name}` });
     if (!opened) return;
     for (let i = 0; i < 40 && !this.size; i++) await sleep(cx, 50);
     if (this.size) {
@@ -339,7 +339,7 @@ export class CueSheet extends View {
   // ---- The keyboard -----------------------------------------------------
 
   // Herdr says "focus" to this pane when pane navigation lands on it. The
-  // launcher says ENTER to every cue sheet on screen after it moved
+  // launcher says ENTER to every Cue Sheet on screen after it moved
   // Herdr's focus to one of them: only that one takes the keyboard, and the
   // one in the key's tab pastes into the terminal the key was pressed in.
   async listen(cx) {
